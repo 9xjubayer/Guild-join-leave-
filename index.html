@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guild Management System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            /* ডিফল্ট অ্যানিমেটেড ব্যাকগ্রাউন্ড */
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        h2 { text-align: center; color: #333; margin-top: 0; }
+
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #444; }
+        
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:active { transform: scale(0.98); }
+        .btn-join { background-color: #2ecc71; }
+        .btn-leave { background-color: #e74c3c; }
+
+        /* কালার পিকার সেকশন */
+        .color-settings {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            position: fixed;
+            bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        #bgPicker { cursor: pointer; border: none; width: 30px; height: 30px; border-radius: 50%; }
+    </style>
+</head>
+<body id="mainBody">
+
+    <div class="container">
+        <h2>🤝 Join Guild</h2>
+        <form action="http://guild-info-danger.vercel.app/join" method="GET">
+            <div class="input-group">
+                <label>Guild ID</label>
+                <input type="text" name="guild_id" placeholder="Enter Guild ID" required>
+            </div>
+            <div class="input-group">
+                <label>Guest UID</label>
+                <input type="text" name="uid" placeholder="Enter Guest UID" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter Password" required>
+            </div>
+            <button type="submit" class="btn-join">Join Now</button>
+        </form>
+    </div>
+
+    <div class="container">
+        <h2>🚪 Leave Guild</h2>
+        <form action="http://guild-info-danger.vercel.app/leave" method="GET">
+            <div class="input-group">
+                <label>Guild ID</label>
+                <input type="text" name="guild_id" placeholder="Enter Guild ID" required>
+            </div>
+            <div class="input-group">
+                <label>Guest UID</label>
+                <input type="text" name="uid" placeholder="Enter Guest UID" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter Password" required>
+            </div>
+            <button type="submit" class="btn-leave">Leave Now</button>
+        </form>
+    </div>
+
+    <div class="color-settings">
+        <label for="bgPicker">Change Theme Color:</label>
+        <input type="color" id="bgPicker" value="#ee7752">
+    </div>
+
+    <script>
+        const bgPicker = document.getElementById('bgPicker');
+        const body = document.getElementById('mainBody');
+
+        bgPicker.addEventListener('input', (e) => {
+            // অ্যানিমেশন বন্ধ করে ইউজারের পছন্দের কালার সেট করবে
+            body.style.animation = 'none';
+            body.style.background = e.target.value;
+        });
+    </script>
+
+</body>
+</html>
